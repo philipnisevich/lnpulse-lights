@@ -1,0 +1,399 @@
+{
+  "_comment": [
+    "LED map for Hercules DJControl Inpulse 200 (extracted from the official Mixxx mapping).",
+    "Every LED is driven by a MIDI Note-On message: 3 bytes [status, note, velocity].",
+    "  status  = 0x90 | channel  (0x90=176 ch0, 0x91=145 ch1, 0x92=146 ch2, 0x96=150 ch6, 0x97=151 ch7)",
+    "  note    = which LED on that channel",
+    "  velocity= brightness/color; on_velocity lights it, off_velocity (0) turns it off.",
+    "All numbers here are DECIMAL so the file is valid JSON. See README for the hex reference table.",
+    "NOTE: pads are addressed per pad-MODE; the hardware may only light the currently-selected mode."
+  ],
+  "device_match": [
+    "Inpulse 200",
+    "DJControl Inpulse 200",
+    "Inpulse"
+  ],
+  "handshake": {
+    "_comment": "0xB0 0x7F 0x7F on startup asks the controller to emit its control values (harmless); 0x7E on shutdown.",
+    "startup": [
+      176,
+      127,
+      127
+    ],
+    "shutdown": [
+      176,
+      127,
+      126
+    ]
+  },
+  "leds": [
+    {
+      "name": "Browser Encoder",
+      "channel": 0,
+      "status": 144,
+      "note": 4,
+      "on_velocity": 5,
+      "off_velocity": 0
+    },
+    {
+      "name": "AutoDJ / Shift",
+      "channel": 0,
+      "status": 144,
+      "note": 3,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Vinyl Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 3,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Sync Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 5,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Cue Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 6,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Play Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 7,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Loop Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 9,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Headphone/PFL Deck A",
+      "channel": 1,
+      "status": 145,
+      "note": 12,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Vinyl Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 3,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Sync Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 5,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Cue Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 6,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Play Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 7,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Loop Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 9,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Headphone/PFL Deck B",
+      "channel": 2,
+      "status": 146,
+      "note": 12,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck A (HotCue)",
+      "channel": 6,
+      "status": 150,
+      "note": 0,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck A (HotCue)",
+      "channel": 6,
+      "status": 150,
+      "note": 1,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck A (HotCue)",
+      "channel": 6,
+      "status": 150,
+      "note": 2,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck A (HotCue)",
+      "channel": 6,
+      "status": 150,
+      "note": 3,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck A (Roll)",
+      "channel": 6,
+      "status": 150,
+      "note": 16,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck A (Roll)",
+      "channel": 6,
+      "status": 150,
+      "note": 17,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck A (Roll)",
+      "channel": 6,
+      "status": 150,
+      "note": 18,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck A (Roll)",
+      "channel": 6,
+      "status": 150,
+      "note": 19,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck A (FX)",
+      "channel": 6,
+      "status": 150,
+      "note": 32,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck A (FX)",
+      "channel": 6,
+      "status": 150,
+      "note": 33,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck A (FX)",
+      "channel": 6,
+      "status": 150,
+      "note": 34,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck A (FX)",
+      "channel": 6,
+      "status": 150,
+      "note": 35,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck A (Sampler)",
+      "channel": 6,
+      "status": 150,
+      "note": 48,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck A (Sampler)",
+      "channel": 6,
+      "status": 150,
+      "note": 49,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck A (Sampler)",
+      "channel": 6,
+      "status": 150,
+      "note": 50,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck A (Sampler)",
+      "channel": 6,
+      "status": 150,
+      "note": 51,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck B (HotCue)",
+      "channel": 7,
+      "status": 151,
+      "note": 0,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck B (HotCue)",
+      "channel": 7,
+      "status": 151,
+      "note": 1,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck B (HotCue)",
+      "channel": 7,
+      "status": 151,
+      "note": 2,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck B (HotCue)",
+      "channel": 7,
+      "status": 151,
+      "note": 3,
+      "on_velocity": 126,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck B (Roll)",
+      "channel": 7,
+      "status": 151,
+      "note": 16,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck B (Roll)",
+      "channel": 7,
+      "status": 151,
+      "note": 17,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck B (Roll)",
+      "channel": 7,
+      "status": 151,
+      "note": 18,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck B (Roll)",
+      "channel": 7,
+      "status": 151,
+      "note": 19,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck B (FX)",
+      "channel": 7,
+      "status": 151,
+      "note": 32,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck B (FX)",
+      "channel": 7,
+      "status": 151,
+      "note": 33,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck B (FX)",
+      "channel": 7,
+      "status": 151,
+      "note": 34,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck B (FX)",
+      "channel": 7,
+      "status": 151,
+      "note": 35,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 1 Deck B (Sampler)",
+      "channel": 7,
+      "status": 151,
+      "note": 48,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 2 Deck B (Sampler)",
+      "channel": 7,
+      "status": 151,
+      "note": 49,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 3 Deck B (Sampler)",
+      "channel": 7,
+      "status": 151,
+      "note": 50,
+      "on_velocity": 127,
+      "off_velocity": 0
+    },
+    {
+      "name": "Pad 4 Deck B (Sampler)",
+      "channel": 7,
+      "status": 151,
+      "note": 51,
+      "on_velocity": 127,
+      "off_velocity": 0
+    }
+  ]
+}
